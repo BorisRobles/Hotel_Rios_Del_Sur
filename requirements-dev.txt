@@ -1,0 +1,3 @@
+# Herramientas para ejecutar las pruebas automáticas
+pytest
+pytest-django
