@@ -26,6 +26,11 @@ from reservas.constantes import (
     MAX_NOCHES,
 )
 
+
+# Códigos de las reservas hechas desde este navegador (sesión)
+CLAVE_SESION_CONFIRMADAS = 'reservas_confirmadas'
+
+
 def _en_panel(request):
     """True si la página se está usando desde el panel del personal."""
     return request.path.startswith('/panel/')
@@ -184,6 +189,11 @@ def reservar_habitacion(request, habitacion_id):
                     )
                     return redirect('detalle_reserva', pk=reserva.pk)
 
+                # Solo este navegador podrá ver la página de confirmación
+                confirmadas = request.session.get(CLAVE_SESION_CONFIRMADAS, [])
+                confirmadas.append(reserva.codigo_reserva)
+                request.session[CLAVE_SESION_CONFIRMADAS] = confirmadas[-10:]
+
                 return redirect(
                     'reserva_confirmada',
                     codigo=reserva.codigo_reserva
@@ -213,6 +223,15 @@ def reservar_habitacion(request, habitacion_id):
     })
 
 def reserva_confirmada(request, codigo):
+    # Solo quien hizo la reserva (misma sesión) puede ver la confirmación.
+    # Cualquier otra persona debe usar "Mi reserva" con código + RUT.
+    if codigo not in request.session.get(CLAVE_SESION_CONFIRMADAS, []):
+        messages.info(
+            request,
+            'Para ver una reserva, ingresa su código y el RUT de quien la hizo.'
+        )
+        return redirect('mi_reserva')
+
     reserva = get_object_or_404(
         Reserva,
         codigo_reserva=codigo
