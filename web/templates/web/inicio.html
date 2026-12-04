@@ -1,5 +1,5 @@
-
 {% extends 'web/base.html' %}
+{% load static %}
 
 {% block title %}Inicio | Hotel Ríos del Sur{% endblock %}
 
@@ -38,6 +38,21 @@
 
         <article class="habitacion-card">
 
+            {% if habitacion.numero == 101 or habitacion.numero == "101" %}
+                <img src="{% static 'web/css/img/hab101.jpg' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% elif habitacion.numero == 102 or habitacion.numero == "102" %}
+                <img src="{% static 'web/css/img/hab102.webp' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% elif habitacion.numero == 201 or habitacion.numero == "201" %}
+                <img src="{% static 'web/css/img/hab201.jpg' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% elif habitacion.numero == 202 or habitacion.numero == "202" %}
+                <img src="{% static 'web/css/img/hab202.jpg' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% elif habitacion.numero == 301 or habitacion.numero == "301" %}
+                <img src="{% static 'web/css/img/hab301.webp' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% else %}
+                <img src="{% static 'web/css/img/hotel_fondo.jpg' %}" alt="Habitación {{ habitacion.numero }}" class="habitacion-img">
+            {% endif %}
+
+            
             <h3>Habitación {{ habitacion.numero }}</h3>
 
             <p class="habitacion-tipo">
@@ -74,3 +89,4 @@
 
 </section>
 {% endblock %}
+

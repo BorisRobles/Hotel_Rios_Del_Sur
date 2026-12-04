@@ -50,8 +50,14 @@ body {
 }
 
 .hero {
+    position: relative;
     min-height: 480px;
-    background: linear-gradient(135deg, #214b47, #47716b);
+    background-image:
+        linear-gradient(135deg, rgba(33, 75, 71, 0.72), rgba(71, 113, 107, 0.72)),
+        url("./img/hotel_fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -61,6 +67,8 @@ body {
 }
 
 .hero-contenido {
+    position: relative;
+    z-index: 1;
     max-width: 720px;
 }
 
@@ -507,11 +515,23 @@ body {
 .habitacion-card .btn-panel {
     align-self: flex-start;
 }
+.habitacion-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
 
 @media (max-width: 850px) {
-    .habitaciones-grid {
-        grid-template-columns: 1fr;
-    }
+
+.habitaciones-grid {
+
+grid-template-columns: 1fr;
+
+}
+
 }
 
 /* BUSCADOR DE DISPONIBILIDAD */
